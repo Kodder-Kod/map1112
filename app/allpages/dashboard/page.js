@@ -1,5 +1,5 @@
 "use client"
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { ref, push, update } from 'firebase/database';
 import { MdEmail } from "react-icons/md"
 import { db, } from "../../../config";
@@ -16,7 +16,11 @@ import { TiTick } from "react-icons/ti";
 import { QRCodeSVG } from 'qrcode.react';
 import { useUserCartReceipt, useUserCartTotalReceipt } from "@/app/componets/zustand/receipt";
 import { FaCashRegister } from "react-icons/fa";
-
+import { FaFileInvoiceDollar } from "react-icons/fa";
+import { FaReceipt } from "react-icons/fa";
+import { HiOutlineIdentification } from "react-icons/hi";
+import { MdConfirmationNumber } from "react-icons/md";
+import { RiNumbersFill } from "react-icons/ri";
 
 const Dashboard = () => {
 
@@ -73,6 +77,7 @@ const Dashboard = () => {
     setSelectEmployee("")
     setTicketName('')
     setSelectedDate('')
+    setReceiptModal('')
     setSelectedTime('')
     setSelectedTill('')
     setSendModal(false);
@@ -204,6 +209,21 @@ const Dashboard = () => {
   };
 
 
+
+  const [receiptDate, setReceiptDate] = useState([]);
+
+
+  const handleDateChange = (e) => {
+    const isoDate = e.target.value; // "2025-05-30"
+    const [year, month, day] = isoDate.split("-");
+    const formatted = `${day}/${month}/${year}`; // "30/05/2025"
+    setSelectedDate(isoDate);
+    setReceiptDate(formatted)
+  };
+
+
+
+
   ///ticket function 
   const handleticket = () => {
 
@@ -257,19 +277,6 @@ const Dashboard = () => {
   };
 
 
-  const generateRandomHex = () => {
-   const receiptNumber1 = 'MRCS' + Math.floor(100000 + Math.random() * 900000);
-    return receiptNumber1;
-  };
-
-    useEffect(() => {
-
-    const receiptNumber1 = 'MRCS' + Math.floor(100000 + Math.random() * 900000); // Example generator
-
-    setReceiptNumber(receiptNumber1)
-   
-  }, []);
-
 
 
   //// send cart to the database 
@@ -286,14 +293,14 @@ const Dashboard = () => {
 
         else {
           try {
-            const hexTicket = generateRandomHex();
+
 
             const dbRef = ref(db, `web/pos/${Id}/cart/`);
 
             const newbranchRef = push(dbRef, {
 
               EmployeeID: selectEmployee,
-              CashSale: hexTicket,
+              CashSale: receiptNumber,
               Cart: cart,
               Total: total,
               Date: Date.now(),
@@ -802,6 +809,19 @@ const Dashboard = () => {
               <FaCashRegister className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
             </div>
 
+
+            <div className="relative my-2">
+              <input
+                type="number"
+                placeholder="Cash Sale Number"
+                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] pl-12 shadow-md"
+                style={{ color: "#000000" }}
+                value={receiptNumber}
+                onChange={(e) => setReceiptNumber(e.target.value)}
+              />
+              < FaReceipt className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
+            </div>
+
             {/* DATE PICKER BOX */}
             <div className="relative my-2">
               <input
@@ -809,7 +829,7 @@ const Dashboard = () => {
                 className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] shadow-md"
                 style={{ color: "#000000" }}
                 value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
+                onChange={handleDateChange}
               />
             </div>
 
@@ -883,20 +903,20 @@ const Dashboard = () => {
             <div className="border-t border-dotted border-black/20"></div>
             <div className="flex justify-between mb-2 font-bold">
               <div>
-                <p className="text-sm  ">Till No: {selectedTill}</p>
+                <p className="text-sm  ">Till No:   {selectedTill}</p>
                 <p className="text-sm ">M/S: {selectEmployee}</p>
                 <p className="text-sm ">PIN:</p>
               </div>
               <div>
-                <p className="text-sm">Cash Sale #: {receiptNumber}</p>
+                <p className="text-sm">Cash Sale # :  MRCS{receiptNumber}</p>
               </div>
 
             </div>
             <div className="border-t border-dotted border-black/20"></div>
 
             <div className="flex justify-between mb-1">
-              <p className="text-sm">Date: {selectedDate}</p>
-              <p className="text-sm ">Time:<span className="text-xs mx-3"> {selectedTime}</span></p>
+              <p className="text-sm">Date: {receiptDate}</p>
+              <p className="text-sm">Time:<span className="text-xs mx-3"> {selectedTime}</span></p>
             </div>
             <div className="border-t border-dotted border-black/20"></div>
             <div >
@@ -1118,6 +1138,19 @@ const Dashboard = () => {
               <FaCashRegister className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
             </div>
 
+
+            <div className="relative my-2">
+              <input
+                type="number"
+                placeholder="Cash Sale Number"
+                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] pl-12 shadow-md"
+                style={{ color: "#000000" }}
+                value={receiptNumber}
+                onChange={(e) => setReceiptNumber(e.target.value)}
+              />
+              < FaReceipt className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
+            </div>
+
             {/* DATE PICKER BOX */}
             <div className="relative my-2">
               <input
@@ -1125,7 +1158,7 @@ const Dashboard = () => {
                 className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] shadow-md"
                 style={{ color: "#000000" }}
                 value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
+                onChange={handleDateChange}
               />
             </div>
 
@@ -1133,7 +1166,7 @@ const Dashboard = () => {
             <div className="relative my-2">
               <input
                 type="time"
-                step="1" // 👈 This enables hours:minutes:seconds
+                step="5" // 👈 This enables hours:minutes:seconds
                 className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] shadow-md"
                 style={{ color: "#000000" }}
                 value={selectedTime}

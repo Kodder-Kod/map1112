@@ -13,8 +13,6 @@ import { useRouter } from 'next/navigation';
 import { useUserEmail, useUserID, useUserName, useUserPhone } from '../../../componets/zustand/profile';
 import Link from 'next/link';
 import { useUserTheme } from '@/app/componets/zustand/theme';
-import { TbXboxX } from "react-icons/tb";
-import { TiTick } from "react-icons/ti";
 
 
 

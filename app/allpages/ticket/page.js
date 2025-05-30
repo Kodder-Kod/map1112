@@ -13,7 +13,7 @@ import { TiTick } from "react-icons/ti";
 import { QRCodeSVG } from 'qrcode.react';
 import { TbXboxX } from "react-icons/tb";
 import { useUserCart, useUserCartData, useUserCartTotal } from "@/app/componets/zustand/cart";
-import { FaCashRegister } from "react-icons/fa";    
+import { FaCashRegister } from "react-icons/fa";
 
 const Ticket = () => {
 
@@ -41,7 +41,7 @@ const Ticket = () => {
     const [selectedTill, setSelectedTill] = useState("");
 
 
-      const [receiptNumber, setReceiptNumber] = useState("")
+    const [receiptNumber, setReceiptNumber] = useState("")
 
     //// Filter tickets for the selected employee 
     const handleEmployeeClick = (employeeName) => {
@@ -71,10 +71,14 @@ const Ticket = () => {
 
     };
 
-    const handleTicketClick = (cartItems, cashier, date, time, till,cashsale) => {
+    const handleTicketClick = (cartItems, cashier, date, time, till, cashsale) => {
         setCart(cartItems);
         setSelectedCashier(cashier)
-        setSelectedDate(date)
+
+        let [year, month, day] = date.split("-");
+        let formatted = `${day}/${month}/${year}`;
+
+        setSelectedDate(formatted)
         setSelectedTill(till)
         setSelectedTime(time)
         setReceiptNumber(cashsale)
@@ -341,7 +345,7 @@ const Ticket = () => {
                                     key={index}
                                     style={{ borderRadius: 5 }}
 
-                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.ReceiptDate, ticket.ReceiptTime, ticket.ReceiptTill,ticket.CashSale)}
+                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.ReceiptDate, ticket.ReceiptTime, ticket.ReceiptTill, ticket.CashSale)}
                                     className={`w-400 flex flex-row justify-between text-center p-2 rounded 
                                 ${theme === "Dark"
                                             ? "  border border-blue-800  "
@@ -564,7 +568,7 @@ const Ticket = () => {
                                 <p className="text-sm ">PIN:</p>
                             </div>
                             <div>
-                                <p className="text-sm">Cash Sale #: {receiptNumber}</p>
+                                <p className="text-sm">Cash Sale # :  MRCS{receiptNumber}</p>
                             </div>
 
                         </div>
