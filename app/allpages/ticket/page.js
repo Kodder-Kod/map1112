@@ -50,29 +50,27 @@ const Ticket = () => {
         setCart([])
 
         if (ticket) {
-
             const ticketsForEmployee = ticket.filter((t) => t.EmployeeID === employeeName);
 
-            if (ticketsForEmployee.length == 0) {
+            if (ticketsForEmployee.length === 0) {
+                setFilteredTickets(null);
+            } else {
+                // Sort tickets by date in descending order (latest first)
+                const sortedTickets = ticketsForEmployee.sort((a, b) => new Date(b.Date) - new Date(a.Date));
 
-                setFilteredTickets(null)
+                console.log("employee before setting tickets", employeeName);
+                setFilteredTickets(sortedTickets);
             }
-            else {
-
-                console.log("employeeb4 set  tickers ", employeeName)
-                setFilteredTickets(ticketsForEmployee);
-            }
-
         } else {
-            console.log("there are no tickets")
+            console.log("there are no tickets");
         }
 
     };
 
-   const [invoiceNumber, setInvoiceNumber] = useState("");
+    const [invoiceNumber, setInvoiceNumber] = useState("");
 
 
-    const handleTicketClick = (cartItems, cashier, date, time, till, cashsale,invoice) => {
+    const handleTicketClick = (cartItems, cashier, date, time, till, cashsale, invoice) => {
         setCart(cartItems);
         setSelectedCashier(cashier)
 
@@ -347,7 +345,7 @@ const Ticket = () => {
                                     key={index}
                                     style={{ borderRadius: 5 }}
 
-                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.ReceiptDate, ticket.ReceiptTime, ticket.ReceiptTill, ticket.CashSale,ticket.InvoiceNumber)}
+                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.ReceiptDate, ticket.ReceiptTime, ticket.ReceiptTill, ticket.CashSale, ticket.InvoiceNumber)}
                                     className={`w-400 flex flex-row justify-between text-center p-2 rounded 
                                 ${theme === "Dark"
                                             ? "  border border-blue-800  "

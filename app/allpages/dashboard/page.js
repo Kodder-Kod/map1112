@@ -43,31 +43,31 @@ const Dashboard = () => {
   const [invoiceNumber, setInvoiceNumber] = useState("");
 
   //// Filter tickets for the selected employee 
-const handleInvoice = () => {
-  if (cartItems && cartItems.length > 0) {
-    // Sort tickets by Date (most recent first)
-    const sortedCart = [...cartItems].sort((a, b) => b.Date - a.Date);
-    const latestCart = sortedCart[0]; // Most recent ticket
+  const handleInvoice = () => {
+    if (cartItems && cartItems.length > 0) {
+      // Sort tickets by Date (most recent first)
+      const sortedCart = [...cartItems].sort((a, b) => b.Date - a.Date);
+      const latestCart = sortedCart[0]; // Most recent ticket
 
-    console.log("Latest ticket:", latestCart);
+      console.log("Latest ticket:", latestCart);
 
-    const prevInvoice = latestCart?.InvoiceNumber || "011039102000356913";
+      const prevInvoice = latestCart?.InvoiceNumber || "011039102000356913";
 
-    // Remove the first leading zero explicitly
-    const numericPart = prevInvoice.startsWith("0") ? prevInvoice.slice(1) : prevInvoice;
+      // Remove the first leading zero explicitly
+      const numericPart = prevInvoice.startsWith("0") ? prevInvoice.slice(1) : prevInvoice;
 
-    // Increment using BigInt
-    const incremented = (BigInt(numericPart) + 1n).toString();
+      // Increment using BigInt
+      const incremented = (BigInt(numericPart) + 12n).toString();
 
-    // Add back the leading zero manually
-    const newInvoice = "0" + incremented;
+      // Add back the leading zero manually
+      const newInvoice = "0" + incremented;
 
-    setInvoiceNumber(newInvoice);
-  } else {
-    // Default invoice number
-    setInvoiceNumber("011039102000356913");
-  }
-};
+      setInvoiceNumber(newInvoice);
+    } else {
+      // Default invoice number
+      setInvoiceNumber("011039102000356913");
+    }
+  };
 
 
 
@@ -691,7 +691,7 @@ const handleInvoice = () => {
                     ? "text-white  bg-blue-800  hover:bg-blue-600   "
                     : "bg-blue-600 text-white   hover:bg-blue-800 shadow-lg"
                   }`}
-                onClick={() => {setreceiptDetailsModal(true),handleInvoice()}}
+                onClick={() => { setreceiptDetailsModal(true), handleInvoice() }}
               >
                 Receipt
               </button>
@@ -701,7 +701,7 @@ const handleInvoice = () => {
                     ? "text-white  bg-green-800  hover:bg-green-600   "
                     : "bg-green-600 text-white   hover:bg-green-800 shadow-lg"
                   }`}
-                onClick={() => {setSendModal(true),handleInvoice()}}
+                onClick={() => { setSendModal(true), handleInvoice() }}
               >
                 Send
               </button>
