@@ -47,8 +47,6 @@ const Ticket = () => {
     const handleEmployeeClick = (employeeName) => {
 
 
-        console.log("employeefun", employeeName)
-
         setCart([])
 
         if (ticket) {
@@ -71,7 +69,10 @@ const Ticket = () => {
 
     };
 
-    const handleTicketClick = (cartItems, cashier, date, time, till, cashsale) => {
+   const [invoiceNumber, setInvoiceNumber] = useState("");
+
+
+    const handleTicketClick = (cartItems, cashier, date, time, till, cashsale,invoice) => {
         setCart(cartItems);
         setSelectedCashier(cashier)
 
@@ -82,6 +83,7 @@ const Ticket = () => {
         setSelectedTill(till)
         setSelectedTime(time)
         setReceiptNumber(cashsale)
+        setInvoiceNumber(invoice)
     };
 
 
@@ -345,7 +347,7 @@ const Ticket = () => {
                                     key={index}
                                     style={{ borderRadius: 5 }}
 
-                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.ReceiptDate, ticket.ReceiptTime, ticket.ReceiptTill, ticket.CashSale)}
+                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.ReceiptDate, ticket.ReceiptTime, ticket.ReceiptTill, ticket.CashSale,ticket.InvoiceNumber)}
                                     className={`w-400 flex flex-row justify-between text-center p-2 rounded 
                                 ${theme === "Dark"
                                             ? "  border border-blue-800  "
@@ -716,7 +718,7 @@ const Ticket = () => {
 
                             <p className="font-semibold">CU SN: KRAMW011202260839102</p>
                             <div className="border-t border-black mb-2"></div>
-                            <p className="font-semibold">CU INV: 011039102000356913</p>
+                            <p className="font-semibold">CU INV: {invoiceNumber}</p>
                         </div>
 
 

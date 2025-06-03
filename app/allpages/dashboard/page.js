@@ -21,6 +21,7 @@ import { FaReceipt } from "react-icons/fa";
 import { HiOutlineIdentification } from "react-icons/hi";
 import { MdConfirmationNumber } from "react-icons/md";
 import { RiNumbersFill } from "react-icons/ri";
+import { useUserCart } from "@/app/componets/zustand/cart";
 
 const Dashboard = () => {
 
@@ -34,6 +35,44 @@ const Dashboard = () => {
   const employees = useUserEmployee((state) => state.userEmployee)
 
   const theme = useUserTheme((state) => state.userTheme)
+
+  ////cart items  for invoice number
+  const cartItems = useUserCart((state) => state.userCart)
+
+
+  const [invoiceNumber, setInvoiceNumber] = useState("");
+
+  //// Filter tickets for the selected employee 
+const handleInvoice = () => {
+  if (cartItems && cartItems.length > 0) {
+    // Sort tickets by Date (most recent first)
+    const sortedCart = [...cartItems].sort((a, b) => b.Date - a.Date);
+    const latestCart = sortedCart[0]; // Most recent ticket
+
+    console.log("Latest ticket:", latestCart);
+
+    const prevInvoice = latestCart?.InvoiceNumber || "011039102000356913";
+
+    // Remove the first leading zero explicitly
+    const numericPart = prevInvoice.startsWith("0") ? prevInvoice.slice(1) : prevInvoice;
+
+    // Increment using BigInt
+    const incremented = (BigInt(numericPart) + 1n).toString();
+
+    // Add back the leading zero manually
+    const newInvoice = "0" + incremented;
+
+    setInvoiceNumber(newInvoice);
+  } else {
+    // Default invoice number
+    setInvoiceNumber("011039102000356913");
+  }
+};
+
+
+
+
+
 
   // State to track the selected category
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -290,10 +329,8 @@ const Dashboard = () => {
           console.log("total is zero")
           sendFailTotal()
         }
-
         else {
           try {
-
 
             const dbRef = ref(db, `web/pos/${Id}/cart/`);
 
@@ -304,6 +341,7 @@ const Dashboard = () => {
               Cart: cart,
               Total: total,
               Date: Date.now(),
+              InvoiceNumber: invoiceNumber,
               ReceiptDate: selectedDate,
               ReceiptTime: selectedTime,
               ReceiptTill: selectedTill,
@@ -457,6 +495,7 @@ const Dashboard = () => {
   });
 
   const format = (val) => val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 
 
 
@@ -652,7 +691,7 @@ const Dashboard = () => {
                     ? "text-white  bg-blue-800  hover:bg-blue-600   "
                     : "bg-blue-600 text-white   hover:bg-blue-800 shadow-lg"
                   }`}
-                onClick={() => setreceiptDetailsModal(true)}
+                onClick={() => {setreceiptDetailsModal(true),handleInvoice()}}
               >
                 Receipt
               </button>
@@ -662,7 +701,7 @@ const Dashboard = () => {
                     ? "text-white  bg-green-800  hover:bg-green-600   "
                     : "bg-green-600 text-white   hover:bg-green-800 shadow-lg"
                   }`}
-                onClick={() => setSendModal(true)}
+                onClick={() => {setSendModal(true),handleInvoice()}}
               >
                 Send
               </button>
@@ -1058,7 +1097,7 @@ const Dashboard = () => {
 
               <p className="font-semibold">CU SN: KRAMW011202260839102</p>
               <div className="border-t border-black mb-2"></div>
-              <p className="font-semibold">CU INV: 011039102000356913</p>
+              <p className="font-semibold">CU INV: {invoiceNumber}</p>
             </div>
 
 
