@@ -69,9 +69,27 @@ const Dashboard = () => {
     }
   };
 
+  const handleCashSaleNumber = () => {
+    if (cartItems && cartItems.length > 0) {
+      const sortedCart = [...cartItems].sort((a, b) => b.Date - a.Date);
+      const latestCart = sortedCart[0];
 
+      const prevCashSale = latestCart?.CashSale || "644162";
 
+      // Random increment between 11 and 40
+      const randomIncrement = Math.floor(Math.random() * (30 - 17 + 1)) + 11;
 
+      // Increment and maintain length
+      const incremented = (parseInt(prevCashSale) + randomIncrement)
+        .toString()
+        .padStart(prevCashSale.length, "0");
+
+      setReceiptNumber(incremented);
+    } else {
+      // Default starting number
+      setReceiptNumber("644162");
+    }
+  };
 
 
   // State to track the selected category
@@ -691,7 +709,7 @@ const Dashboard = () => {
                     ? "text-white  bg-blue-800  hover:bg-blue-600   "
                     : "bg-blue-600 text-white   hover:bg-blue-800 shadow-lg"
                   }`}
-                onClick={() => { setreceiptDetailsModal(true), handleInvoice() }}
+                onClick={() => { setreceiptDetailsModal(true), handleInvoice(), handleCashSaleNumber() }}
               >
                 Receipt
               </button>
@@ -701,7 +719,7 @@ const Dashboard = () => {
                     ? "text-white  bg-green-800  hover:bg-green-600   "
                     : "bg-green-600 text-white   hover:bg-green-800 shadow-lg"
                   }`}
-                onClick={() => { setSendModal(true), handleInvoice() }}
+                onClick={() => { setSendModal(true), handleInvoice(), handleCashSaleNumber() }}
               >
                 Send
               </button>
@@ -849,17 +867,7 @@ const Dashboard = () => {
             </div>
 
 
-            <div className="relative my-2">
-              <input
-                type="number"
-                placeholder="Cash Sale Number"
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] pl-12 shadow-md"
-                style={{ color: "#000000" }}
-                value={receiptNumber}
-                onChange={(e) => setReceiptNumber(e.target.value)}
-              />
-              < FaReceipt className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
-            </div>
+
 
             {/* DATE PICKER BOX */}
             <div className="relative my-2">
@@ -1178,17 +1186,7 @@ const Dashboard = () => {
             </div>
 
 
-            <div className="relative my-2">
-              <input
-                type="number"
-                placeholder="Cash Sale Number"
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] pl-12 shadow-md"
-                style={{ color: "#000000" }}
-                value={receiptNumber}
-                onChange={(e) => setReceiptNumber(e.target.value)}
-              />
-              < FaReceipt className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
-            </div>
+
 
             {/* DATE PICKER BOX */}
             <div className="relative my-2">

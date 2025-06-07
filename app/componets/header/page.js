@@ -55,24 +55,24 @@ const Header = () => {
     const theme = useUserTheme((state) => state.userTheme)
     const bizName = useUserName((state) => state.userName)
 
-    const renderPage = () => {
-        switch (currentPage) {
-            case 'Dashboard':
-                return <Dashboard />;
-            case 'Inventory':
-                return <Inventory />;
-            case 'Tickets':
-                return <Ticket />;
-            case 'Reports':
-                return <Reports />;
-            case 'Suppliers':
-                return <Suppliers />;
-            case 'Settings':
-                return <Settings />;
-            default:
-                return <Dashboard />;
-        }
-    };
+        const renderPage = () => {
+            switch (currentPage) {
+                case 'Dashboard':
+                    return <Dashboard />;
+                case 'Inventory':
+                    return <Inventory />;
+                case 'Tickets':
+                    return <Ticket />;
+                case 'Reports':
+                    return <Reports />;
+                case 'Suppliers':
+                    return <Suppliers />;
+                case 'Settings':
+                    return <Settings />;
+                default:
+                    return <Dashboard />;
+            }
+        };
 
 
     ///// Fetch firebase 
@@ -536,6 +536,8 @@ const Header = () => {
 
 
             </div>
+
+
 
             <div className={`p-4    
              ${theme === "Dark"
