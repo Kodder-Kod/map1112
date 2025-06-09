@@ -422,7 +422,7 @@ const Header = () => {
 
         <div>
             {/* Header */}
-            <div className={` hidden md:flex   items-center justify-between p-3 
+            <div className={` hidden md:flex items-center justify-between p-3 
             
              ${theme === "Dark"
                     ? "bg-[#132962] text-white"
@@ -504,7 +504,7 @@ const Header = () => {
                         <FaBars size={24} />
                     </button>
                     <div className="flex justify-center w-full">
-                        <img src="/logo.png" alt="logo" className="h-12" />
+                        <img src="/logo.png" alt="logo" className="h-30" />
                     </div>
                     <div className="flex gap-2 items-center">
                         <FaSearch size={20} className=" mr-3" />
