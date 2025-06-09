@@ -929,7 +929,7 @@ const Dashboard = () => {
       `}
           >
             <div className="text-center text-2xl font-bold">
-              <p className="text-2xl font-extrabold tracking-tight uppercase font-sans">
+              <p className="text-xl font-extrabold tracking-tight uppercase font-sans">
                 DASHAMA WHOLESALERS
               </p>
               <p className="font-semibold text-xs">P.O.BOX: 207, MARAGOLI-KENYA.</p>
