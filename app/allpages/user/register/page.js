@@ -63,7 +63,7 @@ const Register = () => {
             try {    // Send email verification
               await sendEmailVerification(user, {
                 handleCodeInApp: true,
-                url: "https://chisend-web.firebaseapp.com",
+                url: "https://chisendpos00.firebaseapp.com",
               });
               console.log("send verification imetii ")
 
