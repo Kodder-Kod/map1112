@@ -63,7 +63,7 @@ const Register = () => {
             try {    // Send email verification
               await sendEmailVerification(user, {
                 handleCodeInApp: true,
-                url: "https://chisendpos00.firebaseapp.com",
+                url: "https://chisendpos001-8ea75.firebaseapp.com",
               });
               console.log("send verification imetii ")
 
@@ -112,7 +112,7 @@ const Register = () => {
             }
 
             const route = router.push('/');
-            console.log('did not create ')
+            console.log('created')
             // Reset form fields
             setAdminName('');
             setAdminEmail('');
