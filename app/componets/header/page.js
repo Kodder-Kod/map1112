@@ -504,7 +504,7 @@ const Header = () => {
                         <FaBars size={24} />
                     </button>
                     <div className="flex justify-center w-full">
-                        <img src="/logo.png" alt="logo" className="h-30" />
+                        <img src="/logo.png" alt="logo" className="h-10" />
                     </div>
                     <div className="flex gap-2 items-center">
                         <FaSearch size={20} className=" mr-3" />

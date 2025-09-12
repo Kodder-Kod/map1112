@@ -121,8 +121,12 @@ const Receipt = () => {
                                         <div >
                                             <div className="grid grid-cols-2 gap-4 w-40 text-right">
 
-                                                <span>{item.Price.toLocaleString()}</span>
-                                                <span>{(parseInt(item.stock) * parseInt(item.Price)).toLocaleString()}</span>
+                                                <span> {Number(item.Price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+</span>
+                                                <span>
+  {(Number(item.stock) * Number(item.Price)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+</span>
+
 
                                             </div>
                                         </div>

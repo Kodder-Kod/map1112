@@ -501,9 +501,9 @@ const Ticket = () => {
 
 
                         <div className="mt-4 font-bold text-lg">
-                            Total: Ksh {total.toFixed(2)}
-
+                            Total: Ksh {total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
+
 
                         <div className=" flex flex-row justify-evenly">
                             <button
@@ -606,8 +606,14 @@ const Ticket = () => {
                                             <div >
                                                 <div className="grid grid-cols-2 gap-4 w-40 text-right">
 
-                                                    <span>{item.Price.toLocaleString()}</span>
-                                                    <span>{(parseInt(item.stock) * parseInt(item.Price)).toLocaleString()}</span>
+                                                    <span>
+                                                        {Number(item.Price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                    </span>
+
+                                                    <span>
+                                                        {(Number(item.stock) * Number(item.Price)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                    </span>
+
 
                                                 </div>
                                             </div>
@@ -759,8 +765,9 @@ const Ticket = () => {
                         <h2 className="text-lg font-bold mb-4 text-center">Confirm Order </h2>
 
                         <div className="mt-4 font-bold text-lg">
-                            Total: Ksh{total.toFixed(2)}
+                            Total: Ksh{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
+
                         <div className="mt-4">
 
                             <p className="font-semibold"> Select Employee</p>
