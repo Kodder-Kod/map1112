@@ -5,15 +5,16 @@ import { getAnalytics } from "firebase/analytics";
 
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAs22g4uSUOuVt99XWPUgYMYZMrpb8c1cw",
-  authDomain: "chisendpos001-8ea75.firebaseapp.com",
-  databaseURL: "https://chisendpos001-8ea75-default-rtdb.firebaseio.com",
-  projectId: "chisendpos001-8ea75",
-  storageBucket: "chisendpos001-8ea75.firebasestorage.app",
-  messagingSenderId: "315151836027",
-  appId: "1:315151836027:web:fe8a0e77dfd5d27a1813de",
-  measurementId: "G-0S9B17MK4G"
+  apiKey: "AIzaSyBBZanbGtKX4bdOQ1fc8z7W7Vd6NOPB_Zw",
+  authDomain: "chisendpos001-84ecf.firebaseapp.com",
+  databaseURL: "https://chisendpos001-84ecf-default-rtdb.firebaseio.com",
+  projectId: "chisendpos001-84ecf",
+  storageBucket: "chisendpos001-84ecf.firebasestorage.app",
+  messagingSenderId: "391355513465",
+  appId: "1:391355513465:web:2e02a22caa19cb2d2372a8",
+  measurementId: "G-SQXCBFSL82"
 };
+
 
 const app = initializeApp(firebaseConfig);
 
